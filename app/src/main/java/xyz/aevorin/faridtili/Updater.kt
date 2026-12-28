@@ -20,6 +20,7 @@ class Updater(private val activity: Activity) {
     private var asked = false
     private var waitingForPermission = false
     private var installing = false
+    private val bangla get() = activity.getSharedPreferences("app", Context.MODE_PRIVATE).getBoolean("bn", false)
 
     fun check() {
         if (BuildConfig.REPO.isEmpty()) return // only GitHub builds update
@@ -56,15 +57,15 @@ class Updater(private val activity: Activity) {
         if (asked || activity.isFinishing || activity.isDestroyed) return
         asked = true
         AlertDialog.Builder(activity)
-            .setMessage("A new version is ready. Install it now?")
-            .setPositiveButton("Update") { _, _ ->
+            .setMessage(tr(bangla, "A new version is ready. Install it now?"))
+            .setPositiveButton(tr(bangla, "Update")) { _, _ ->
                 if (Build.VERSION.SDK_INT >= 26 && !activity.packageManager.canRequestPackageInstalls()) {
                     waitingForPermission = true
                     activity.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                         Uri.parse("package:${activity.packageName}")))
                 } else install()
             }
-            .setNegativeButton("Later", null)
+            .setNegativeButton(tr(bangla, "Later"), null)
             .show()
     }
 

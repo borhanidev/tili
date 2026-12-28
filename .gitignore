@@ -1,24 +1,9 @@
-# Gradle and build output
 .gradle/
 .kotlin/
 build/
-captures/
-.externalNativeBuild/
-.cxx/
-*.apk
-*.aab
-
-# Android Studio
 .idea/
 *.iml
 local.properties
-
-# Signing keys and secrets
+*.apk
 *.jks
 *.keystore
-keystore.properties
-
-# OS junk and logs
-.DS_Store
-Thumbs.db
-*.log
